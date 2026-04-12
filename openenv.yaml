@@ -1,0 +1,40 @@
+name: ai-sre-env
+version: 1.1.0
+description: Deterministic OpenEnv-compatible SRE incident-response benchmark for training and evaluating AI agents.
+author: openenv-hackathon
+entrypoint:
+  module: server.environment
+  class: SREEnvironment
+api:
+  reset: reset
+  step: step
+  state: state
+models:
+  action: models.Action
+  observation: models.Observation
+  state: models.State
+tasks:
+  - id: easy_service_crash
+    difficulty: easy
+    objective: Recover auth crash by diagnosing logs and restarting auth.
+  - id: medium_memory_leak
+    difficulty: medium
+    objective: Diagnose API memory pressure and scale API to restore SLOs.
+  - id: hard_cascading_failure
+    difficulty: hard
+    objective: Break DB-overload cascade via rollback, scale, and service recovery.
+runtime:
+  max_steps_default: 12
+  deterministic: true
+integration:
+  inference_script: inference.py
+  required_env:
+    - API_BASE_URL
+    - MODEL_NAME
+    - HF_TOKEN
+endpoints:
+  - /health
+  - /reset
+  - /step
+  - /state
+  - /ws
